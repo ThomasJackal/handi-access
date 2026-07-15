@@ -1,65 +1,110 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: {
+    absolute: "HandiAccès — Inclusion numérique pour tous",
+  },
+};
+
+const missions = [
+  {
+    id: "mediation",
+    title: "Médiation numérique",
+    text: "Ateliers collectifs pour apprendre à utiliser smartphone, ordinateur et internet en toute autonomie.",
+    image: "https://picsum.photos/seed/mission-mediation/400/250",
+    alt: "Groupe en atelier de médiation numérique",
+  },
+  {
+    id: "accompagnement",
+    title: "Accompagnement individuel",
+    text: "Séances personnalisées à domicile ou en centre, adaptées à chaque situation de handicap.",
+    image: "https://picsum.photos/seed/mission-accompagnement/400/250",
+    alt: "Accompagnateur aidant une personne sur ordinateur",
+  },
+  {
+    id: "audit",
+    title: "Accessibilité des services",
+    text: "Conseil aux associations et collectivités pour rendre leurs outils numériques conformes au RGAA.",
+    image: "https://picsum.photos/seed/mission-audit/400/250",
+    alt: "Consultant analysant l'accessibilité d'un site web",
+  },
+  {
+    id: "sensibilisation",
+    title: "Sensibilisation",
+    text: "Interventions en entreprise et en milieu scolaire pour mieux comprendre le handicap et le numérique.",
+    image: "https://picsum.photos/seed/mission-sensibilisation/400/250",
+    alt: "Intervenant en séance de sensibilisation au handicap",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="mx-auto max-w-5xl px-4 py-10">
+      <section aria-labelledby="hero-heading" className="mb-16">
+        <div className="grid gap-8 md:grid-cols-2 md:items-center">
+          <div>
+            <h1
+              id="hero-heading"
+              className="text-3xl font-bold text-[var(--color-text)] md:text-4xl"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Inclusion numérique pour tous
+            </h1>
+            <p className="mt-4 text-lg">
+              HandiAccès accompagne les personnes en situation de handicap dans
+              leur usage du numérique, à Villepinte et en Île-de-France.
+            </p>
+            <p className="mt-6">
+              <Link
+                href="/services"
+                className="btn-primary rounded px-6 py-3 font-semibold"
+              >
+                Découvrir nos services
+              </Link>
+            </p>
+          </div>
+          <Image
+            src="https://picsum.photos/seed/handiacces-hero/800/400"
+            alt="Personnes en atelier numérique dans un espace accessible"
+            width={800}
+            height={400}
+            className="h-auto w-full rounded-lg"
+            priority
+          />
+        </div>
+      </section>
+
+      <section aria-labelledby="missions-heading">
+        <h2
+          id="missions-heading"
+          className="mb-8 text-2xl font-bold text-[var(--color-text)]"
+        >
+          Nos missions
+        </h2>
+        <div className="grid gap-8 sm:grid-cols-2">
+          {missions.map((mission) => (
+            <article
+              key={mission.id}
+              className="overflow-hidden rounded-lg border border-[#e5e7eb] bg-white shadow-sm"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <Image
+                src={mission.image}
+                alt={mission.alt}
+                width={400}
+                height={250}
+                className="h-48 w-full object-cover"
+              />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold text-[var(--color-text)]">
+                  {mission.title}
+                </h3>
+                <p className="mt-2">{mission.text}</p>
+              </div>
+            </article>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
     </div>
   );
 }
